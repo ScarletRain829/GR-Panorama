@@ -1,0 +1,4 @@
+dist/
+tests/generated/
+.openai/
+.DS_Store
