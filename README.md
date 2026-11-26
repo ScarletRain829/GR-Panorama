@@ -4,6 +4,8 @@ Continuation of GR Panorama v2.1 MAX. A static, browser-local panorama stitcher 
 
 ## Use
 
+[Open GR Panorama](https://scarletrain829.github.io/GR-Panorama/)
+
 Serve the directory over HTTP(S), import at least two photographs, arrange them in capture order, select a projection/focal length, and stitch. Keep the tab in the foreground. Download the JPEG or use the system share sheet where supported. The built-in sample button imports synthetic test pictures and selects plane projection.
 
 - **MAX** retains the central reference photograph's native pixel density. No application-level total pixel cap or silent JPEG edge downscaling. Rectification, interpolation and optional cropping still occur; this is not lossless source-pixel copying.

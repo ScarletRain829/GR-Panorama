@@ -1,6 +1,20 @@
 # Validation record — 26 November 2026
 
-Environment: Node 24 and Python/Pillow independent codec checks; actual cloud Chrome browser using the local HTTP preview. These are **not iPhone Safari results**. No real camera panorama supplied; image fixtures are synthetic textured scenes with known overlap and exposure changes.
+Environment: Node 24 and Python/Pillow independent codec checks; actual cloud Chrome browser using both the local HTTP preview and the deployed HTTPS site. These are **not iPhone Safari results**. No real camera panorama supplied; image fixtures are synthetic textured scenes with known overlap and exposure changes.
+
+## Deployed site verification
+
+URL: https://scarletrain829.github.io/GR-Panorama/
+
+Tested application commit: `8589a391d3fb41336e572a9679396dcba08facd1`. GitHub Actions run `45855356478` completed build and deployment successfully. The following checks used the actual deployed webpage, its native file chooser, and its download links:
+
+- Three 6000 × 3750 synthetic stress photos imported with thumbnails; plane, MAX, exposure and crop produced **11225 × 3729 / 41.9 MP JPEG** in 35.1 s, 317/402 inliers. Downloaded file: 4,271,091 bytes; independently decoded as RGB JPEG at the expected dimensions.
+- Three 1600 × 1000 synthetic rectilinear views of a cylindrical scene, 28 mm cylindrical mode, MAX: **2813 × 837 JPEG**, 284/369 inliers, 4.3 s. Downloaded 549,881-byte JPEG independently decoded successfully.
+- Repeated cylindrical stitch with explicit BigTIFF: **2813 × 837**, 5.0 s. Downloaded 7,063,768-byte file independently decoded as RGB TIFF at the expected dimensions.
+
+Timings describe this cloud browser only, not expected iPhone performance.
+
+## Local and independent checks
 
 Passed:
 
@@ -18,10 +32,9 @@ Passed:
 - Numeric matching: forward and reverse order. Known 568.75 analysis-pixel translation recovered within 0.2 px; 297/351 inliers using Python-resized analysis fixtures.
 - Crop rectangle known-mask regression.
 
-Pending before claiming release validation:
+Not yet validated:
 
 - iPhone 17 Pro Max physical Safari: JPEG/HEIC import, Photos/iCloud chooser, orientation, original-resolution GR pictures, repeated memory pressure, background/resume and iOS share/download.
-- Deployed GitHub Pages import → stitch → export (requires repository creation / Pages access).
 - Real-world handheld scenes, moving subjects, substantial roll/perspective and different focal lengths.
 - Multi-gigabyte BigTIFF and platform Blob/storage limits.
 
